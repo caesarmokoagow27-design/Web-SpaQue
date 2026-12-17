@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Masuk — SpaQue</title>
+  <link rel="stylesheet" href="css/globals.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body data-halaman="masuk">
+  <main class="auth masuk-page">
+    <!-- Kiri: foto + logo -->
+    <aside class="auth-visual">
+      <img class="foto" src="assets/image/background-masuk.png" alt="" />
+      <a class="brand" href="index.html" aria-label="SpaQue, halaman awal">
+        <img src="assets/image/logo-putih.svg" alt="" />
+        <span>SpaQue</span>
+      </a>
+      <img class="ornamen" src="assets/image/logo-border.svg" alt="" />
+    </aside>
+
+    <!-- Kanan: form masuk -->
+    <section class="auth-panel">
+      <div class="auth-card">
+        <img class="auth-logo" src="assets/image/logo-sage.svg" alt="Logo SpaQue" />
+
+        <header class="auth-head">
+          <h1 class="auth-title">Selamat Datang Kembali</h1>
+          <p class="auth-subtitle">Masuk untuk melanjutkan perjalanan Anda</p>
+        </header>
+
+        <form class="auth-form" id="form-masuk" novalidate>
+          <div class="fields">
+            <div class="field" data-field="identitas">
+              <label class="sr-only" for="identitas">Username atau E-mail</label>
+              <div class="input-wrap">
+                <img class="ikon" src="assets/image/icon-user.svg" alt="" />
+                <input type="text" id="identitas" name="identitas" placeholder="Username atau E-mail"
+                       autocomplete="username" aria-describedby="err-identitas" />
+              </div>
+              <p class="field-error" id="err-identitas" role="alert"></p>
+            </div>
+
+            <div class="field" data-field="sandi">
+              <label class="sr-only" for="sandi">Sandi</label>
+              <div class="input-wrap">
+                <img class="ikon" src="assets/image/icon-sandi.svg" alt="" />
+                <input type="password" id="sandi" name="sandi" placeholder="Sandi"
+                       autocomplete="current-password" aria-describedby="err-sandi" />
+                <button type="button" class="toggle-sandi" aria-label="Tampilkan sandi" aria-pressed="false" data-target="sandi">
+                  <svg class="mata-buka" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="mata-tutup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.7C3.7 8.5 2 12 2 12s3.6 7 10 7c1.7 0 3.2-.4 4.5-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+                </button>
+              </div>
+              <p class="field-error" id="err-sandi" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="baris-aux">
+            <label class="cek">
+              <input type="checkbox" id="sebagai-admin" name="sebagai-admin" />
+              <span class="kotak" aria-hidden="true"></span>
+              <span>Sebagai admin</span>
+            </label>
+            <button type="button" class="link-teks" id="lupa-sandi">Lupa Sandi?</button>
+          </div>
+
+          <p class="form-status" id="status" role="status" aria-live="polite"></p>
+
+          <button type="submit" class="btn">Masuk</button>
+        </form>
+
+        <div class="pemisah"><span>atau</span></div>
+
+        <div class="sosial">
+          <button type="button" data-sosial="Facebook" aria-label="Masuk dengan Facebook"><img src="assets/image/icon-facebook.svg" alt="" /></button>
+          <button type="button" data-sosial="Apple" aria-label="Masuk dengan Apple"><img src="assets/image/icon-apple.svg" alt="" /></button>
+          <button type="button" data-sosial="Google" aria-label="Masuk dengan Google"><img src="assets/image/icon-google.svg" alt="" /></button>
+        </div>
+
+        <p class="pindah">Tidak punya akun?<a href="daftar.html">Daftar</a></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

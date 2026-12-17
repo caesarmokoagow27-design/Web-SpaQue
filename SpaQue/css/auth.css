@@ -1,0 +1,459 @@
+/* ==========================================================
+   Halaman Masuk (masuk.html) dan Daftar (daftar.html)
+   Kiri: foto + logo. Kanan: form.
+   Ukuran mengikuti desain Figma 1440x1024 dan mengecil
+   otomatis di layar yang lebih kecil.
+   ========================================================== */
+
+.auth {
+  display: grid;
+  grid-template-columns: minmax(0, 36.3%) minmax(0, 1fr); /* 523px dari 1440px */
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--panel);
+}
+
+/* ===== Sisi kiri: foto ===== */
+.auth-visual {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--sage-overlay);
+}
+
+.auth-visual .foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0% 50%;
+}
+
+.auth-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--sage-overlay);
+  opacity: 0.5;
+  z-index: 1;
+}
+
+.auth-visual .ornamen {
+  width: min(54.7%, 286px); /* 286px dari panel 523px */
+}
+
+/* ===== Sisi kanan: form ===== */
+.auth-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 3vh, 40px) clamp(20px, 4vw, 64px) clamp(24px, 7vh, 90px);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 705px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: muncul 0.5s ease both;
+}
+
+@keyframes muncul {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-logo {
+  height: clamp(52px, 9vh, 104px);
+  width: auto;
+}
+
+.auth-head {
+  text-align: center;
+  margin-top: clamp(14px, 4.5vh, 47px);
+}
+
+.auth-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(28px, 3.33vw, 48px); /* 48px di layar 1440px */
+  line-height: 1.27;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.auth-subtitle {
+  font-size: clamp(16px, 1.53vw, 22px);
+  line-height: 1.25;
+  color: var(--ink);
+  margin-top: 2px;
+  text-wrap: balance;
+}
+
+.daftar-page .auth-title {
+  color: var(--ink-green);
+}
+
+.daftar-page .auth-subtitle {
+  color: var(--ink-green);
+}
+
+/* ===== Form ===== */
+.auth-form {
+  width: 100%;
+  max-width: 603px;
+  margin-top: clamp(16px, 4.6vh, 47px);
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2.6vh, 32px);
+}
+
+.daftar-page .fields {
+  gap: clamp(10px, 1.6vh, 14px);
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: clamp(46px, 5.2vh, 53px);
+  border-radius: 19px;
+  background-color: var(--input);
+  border: 2px solid transparent;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.input-wrap:focus-within {
+  border-color: var(--sage);
+  background-color: #e3e8df;
+}
+
+.field.invalid .input-wrap {
+  border-color: var(--danger);
+}
+
+.input-wrap .ikon {
+  position: absolute;
+  left: 15px;
+  height: clamp(22px, 2.3vw, 30px);
+  width: auto;
+  pointer-events: none;
+}
+
+.input-wrap .ikon-email {
+  height: clamp(18px, 1.7vw, 24px);
+  left: 17px;
+}
+
+.input-wrap input {
+  width: 100%;
+  height: 100%;
+  padding: 0 52px 0 clamp(48px, 4vw, 56px);
+  border: 0;
+  background: transparent;
+  outline: 0;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(16px, 1.53vw, 22px);
+  color: var(--ink);
+}
+
+.input-wrap input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+/* Tombol lihat / sembunyikan sandi */
+.toggle-sandi {
+  position: absolute;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+}
+
+.toggle-sandi:hover {
+  background-color: rgba(107, 138, 105, 0.16);
+}
+
+.toggle-sandi:focus-visible {
+  outline: 2px solid var(--sage);
+}
+
+.toggle-sandi svg {
+  width: 22px;
+  height: 22px;
+}
+
+.toggle-sandi .mata-tutup {
+  display: none;
+}
+
+.toggle-sandi[aria-pressed="true"] .mata-buka {
+  display: none;
+}
+
+.toggle-sandi[aria-pressed="true"] .mata-tutup {
+  display: block;
+}
+
+/* Pesan error di bawah kolom */
+.field-error {
+  display: none;
+  margin: 6px 0 0 16px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--danger);
+}
+
+.field.invalid .field-error {
+  display: block;
+}
+
+/* ===== Baris "Sebagai admin" dan "Lupa Sandi?" ===== */
+.baris-aux {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: clamp(10px, 2vh, 21px);
+  padding: 0 15px;
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.cek {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.cek input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.cek .kotak {
+  position: relative;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--muted);
+  border-radius: 4px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.cek .kotak::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.5px;
+  width: 4px;
+  height: 8px;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.15s ease;
+}
+
+.cek input:checked + .kotak {
+  background-color: var(--sage);
+  border-color: var(--sage);
+}
+
+.cek input:checked + .kotak::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.cek input:focus-visible + .kotak {
+  outline: 2px solid var(--sage);
+  outline-offset: 2px;
+}
+
+.link-teks {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 16px;
+  color: var(--sage);
+}
+
+.link-teks:hover {
+  text-decoration: underline;
+}
+
+.link-teks:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ===== Pesan status form ===== */
+.form-status {
+  display: none;
+  margin-top: clamp(12px, 2vh, 20px);
+  padding: 10px 16px;
+  border-radius: 14px;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.form-status.tampil {
+  display: block;
+}
+
+.form-status.info {
+  background-color: #e6ebe2;
+  color: var(--muted);
+}
+
+.form-status.sukses {
+  background-color: #dbe7d6;
+  color: #3f5e3d;
+}
+
+.form-status.error {
+  background-color: #f3ded9;
+  color: var(--danger);
+}
+
+.auth-form .btn {
+  margin-top: clamp(12px, 2.4vh, 23px);
+}
+
+/* ===== Pemisah "atau" ===== */
+.pemisah {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  max-width: 603px;
+  margin-top: clamp(14px, 2.6vh, 26px);
+  font-weight: 500;
+  font-size: clamp(16px, 1.53vw, 22px);
+  color: var(--muted);
+}
+
+.pemisah::before,
+.pemisah::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--muted);
+}
+
+/* ===== Tombol sosial ===== */
+.sosial {
+  display: flex;
+  justify-content: center;
+  gap: 29px;
+  margin-top: clamp(14px, 3vh, 31px);
+}
+
+.sosial button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 45px;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--input);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.sosial button:hover {
+  background-color: #cfd8ca;
+  transform: translateY(-2px);
+}
+
+.sosial button:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 3px;
+}
+
+.sosial img {
+  height: 26px;
+  width: auto;
+}
+
+/* ===== Link pindah halaman ===== */
+.pindah {
+  margin-top: clamp(14px, 3vh, 32px);
+  font-size: 16px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.pindah a {
+  margin-left: 5px;
+  color: var(--sage);
+  text-decoration: underline;
+}
+
+.pindah a:hover {
+  color: var(--sage-dark);
+}
+
+/* ===== Tablet dan HP: foto jadi banner di atas ===== */
+@media (max-width: 900px) {
+  .auth {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .auth-visual {
+    position: relative;
+    height: clamp(110px, 20vh, 170px);
+  }
+
+  .auth-visual .ornamen {
+    width: clamp(70px, 14vw, 110px);
+  }
+
+  .auth-panel {
+    align-items: flex-start;
+    padding-top: 28px;
+    padding-bottom: 40px;
+  }
+
+  .auth-logo {
+    height: 64px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sosial {
+    gap: 22px;
+  }
+
+  .baris-aux,
+  .link-teks,
+  .pindah {
+    font-size: 15px;
+  }
+}

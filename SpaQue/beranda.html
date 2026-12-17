@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Beranda — SpaQue</title>
+  <link rel="stylesheet" href="css/globals.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <script src="js/data.js"></script>
+  <script>
+    /* Halaman tertutup: yang belum login dialihkan ke halaman masuk */
+    var bolehLanjut = SpaQue.jaga("pelanggan");
+  </script>
+</head>
+<body class="app" data-halaman="beranda">
+  <header class="navbar" id="navbar"></header>
+
+  <main class="app-main">
+    <section class="hero" aria-labelledby="judul-hero">
+      <div class="hero-isi">
+        <span class="sapa" id="sapa">Halo!</span>
+        <h1 id="judul-hero">Relaksasi dimulai dari sini.</h1>
+        <p>Pesan layanan, pilih jam yang masih kosong, lalu pantau antreanmu secara langsung.</p>
+        <div class="aksi">
+          <a class="tombol hijau" href="pemesanan.html">Pesan sekarang</a>
+          <a class="tombol garis-putih" href="antrean.html">Lihat antrean</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ringkas" aria-labelledby="judul-antrean">
+      <div>
+        <h2 id="judul-antrean">Antrean saat ini</h2>
+        <p class="diperbarui" id="diperbarui">Diperbarui</p>
+      </div>
+      <div class="stat"><div class="label">Sedang dilayani</div><div class="nilai" id="st-dilayani">–</div><div class="ket" id="st-dilayani-ket"></div></div>
+      <div class="stat"><div class="label">Antrean menunggu</div><div class="nilai" id="st-tunggu">–</div><div class="ket">pesanan hari ini</div></div>
+      <div class="stat"><div class="label">Jam kosong terdekat</div><div class="nilai" id="st-kosong">–</div><div class="ket" id="st-kosong-ket"></div></div>
+    </section>
+
+    <section class="bagian" aria-labelledby="judul-cara">
+      <h2 id="judul-cara">Mau pesan dengan cara apa?</h2>
+      <p class="sub">Keduanya memakai kapasitas yang sama, jadi jam yang sudah penuh tidak bisa diambil.</p>
+      <div class="dua-cara">
+        <article class="cara terang">
+          <div class="atas">
+            <span class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+            <span class="chip">Daring</span>
+          </div>
+          <h3>Pesan sekarang</h3>
+          <p>Pilih tanggal dan jam bebas, hari ini atau hari lain, selama slotnya masih kosong.</p>
+          <a class="tombol hijau" href="pemesanan.html">Mulai memesan &rarr;</a>
+        </article>
+        <article class="cara gelap">
+          <div class="atas">
+            <span class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <span class="chip">Langsung</span>
+          </div>
+          <h3>Datang langsung</h3>
+          <p>Sudah di lokasi? Admin mendaftarkanmu, nomor antrean diberikan otomatis, dan kamu langsung ditempatkan di jam terdekat yang kosong.</p>
+          <a class="tombol putih" href="antrean.html">Lihat antrean hari ini &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="bagian" aria-labelledby="judul-kerja">
+      <h2 id="judul-kerja">Cara kerjanya</h2>
+      <ol class="langkah" style="list-style:none;padding:0">
+        <li class="item"><div class="no">1</div><h3>Pilih layanan</h3><p>Lihat durasi dan harga tiap layanan.</p></li>
+        <li class="item"><div class="no">2</div><h3>Pilih tanggal dan jam</h3><p>Hanya jam yang masih kosong yang tampil.</p></li>
+        <li class="item"><div class="no">3</div><h3>Dapat kode pesanan</h3><p>Kode seperti SQ-0012 tidak berubah.</p></li>
+        <li class="item"><div class="no">4</div><h3>Pantau antrean</h3><p>Lihat posisi dan estimasi tunggumu.</p></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="app-footer" id="footer"></footer>
+
+  <script src="js/beranda.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Antrean — SpaQue</title>
+  <link rel="stylesheet" href="css/globals.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <script src="js/data.js"></script>
+  <script>
+    /* Halaman tertutup: yang belum login dialihkan ke halaman masuk */
+    var bolehLanjut = SpaQue.jaga("pelanggan");
+  </script>
+</head>
+<body class="app" data-halaman="antrean">
+  <header class="navbar" id="navbar"></header>
+
+  <main class="app-main">
+    <div class="kepala-halaman">
+      <h1 class="judul-halaman">Antrean</h1>
+      <p class="sub-halaman">Pantau posisi dan estimasi tunggumu. Status berubah saat admin memperbarui antrean.</p>
+    </div>
+
+    <div class="tab" role="tablist" aria-label="Jenis antrean">
+      <button type="button" role="tab" id="tab-hari" aria-selected="true" aria-controls="panel-hari">Antrean hari ini</button>
+      <button type="button" role="tab" id="tab-saya" aria-selected="false" aria-controls="panel-saya">Antrean saya</button>
+    </div>
+
+    <section id="panel-hari" role="tabpanel" aria-labelledby="tab-hari"></section>
+    <section id="panel-saya" role="tabpanel" aria-labelledby="tab-saya" class="sembunyi"></section>
+  </main>
+
+  <footer class="app-footer" id="footer"></footer>
+
+  <script src="js/antrean.js"></script>
+</body>
+</html>

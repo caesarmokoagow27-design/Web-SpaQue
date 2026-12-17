@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard admin — SpaQue</title>
+  <link rel="stylesheet" href="css/globals.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <script src="js/data.js"></script>
+  <script>
+    /* Halaman tertutup: yang belum login dialihkan ke halaman masuk */
+    var bolehLanjut = SpaQue.jaga("admin");
+  </script>
+</head>
+<body class="app" data-halaman="admin">
+  <header class="navbar" id="navbar"></header>
+
+  <main class="app-main">
+    <div class="kepala-admin">
+      <div>
+        <h1 class="judul-halaman">Dashboard admin</h1>
+        <p class="sub-halaman" id="tgl-admin">Ringkasan dan kendali antrean hari ini</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" id="info-kapasitas"></div>
+    </div>
+
+    <section class="stat-admin" aria-label="Ringkasan hari ini" id="stat-admin"></section>
+
+    <div class="baris-admin">
+      <div class="kolom-kanan">
+        <section class="kartu" aria-labelledby="h-grafik">
+          <div class="judul-kartu"><h2 id="h-grafik">Antrean per jam</h2><small>Pesanan hari ini berdasarkan jam mulai</small></div>
+          <div class="grafik-wrap"><div class="grafik" id="grafik" role="img" aria-label="Grafik jumlah antrean per jam"></div></div>
+        </section>
+
+        <section class="kartu" aria-labelledby="h-walkin">
+          <div class="judul-kartu"><h2 id="h-walkin">Daftarkan pelanggan langsung</h2></div>
+          <p class="catatan" style="margin:-6px 0 14px">Untuk pelanggan yang datang langsung. Nomor antrean dan jam mulai diberikan otomatis.</p>
+          <form id="form-walkin" novalidate>
+            <label class="label-form" for="walkin-nama">Nama pelanggan</label>
+            <input class="input-form" id="walkin-nama" type="text" maxlength="30" autocomplete="off" placeholder="Contoh: Bu Ani" />
+            <label class="label-form" for="walkin-layanan">Layanan</label>
+            <select class="input-form" id="walkin-layanan"></select>
+            <p class="galat-form sembunyi" id="walkin-galat" role="alert"></p>
+            <button type="submit" class="tombol hijau lebar">Daftarkan dan beri nomor antrean</button>
+          </form>
+          <div class="hasil-walkin sembunyi" id="walkin-hasil" aria-live="polite"></div>
+        </section>
+      </div>
+      <section class="kartu aksi-cepat" aria-labelledby="h-cepat">
+          <div class="judul-kartu"><h2 id="h-cepat">Terapis dan antrean berikutnya</h2></div>
+          <div id="aksi-cepat"></div>
+      </section>
+    </div>
+
+    <section class="kartu" style="margin-top:32px" aria-labelledby="h-tabel">
+      <div class="judul-kartu"><h2 id="h-tabel">Daftar pesanan</h2><small id="jumlah-tabel"></small></div>
+      <div class="bar-filter">
+        <div class="tab tab-kecil" role="tablist" aria-label="Rentang pesanan" id="tab-rentang">
+          <button type="button" role="tab" data-rentang="hari">Hari ini</button>
+          <button type="button" role="tab" data-rentang="mendatang">Mendatang</button>
+          <button type="button" role="tab" data-rentang="semua">Semua pesanan</button>
+        </div>
+        <div class="filter-tanggal">
+          <label for="filter-tanggal">Tanggal</label>
+          <input type="date" id="filter-tanggal" class="input-form" />
+          <button type="button" class="btn-kecil garis sembunyi" id="reset-tanggal">Reset</button>
+        </div>
+        <div class="filter" id="filter"></div>
+      </div>
+      <div class="gulir-x" style="border:0;border-radius:0"><table class="tabel tabel-admin"><thead><tr>
+        <th>Kode</th><th>Pelanggan</th><th>Layanan</th><th>Tanggal</th><th>Jam</th><th>Jenis</th><th>Status</th><th>Aksi</th>
+      </tr></thead><tbody id="isi-tabel"></tbody></table></div>
+      <div class="kosong sembunyi" id="tabel-kosong"><h3>Belum ada pesanan</h3><p>Pesanan akan muncul di sini.</p></div>
+    </section>
+
+    <section class="alat-demo" aria-label="Alat bantu demo">
+      <p>Alat bantu demo: isi pesanan contoh untuk hari ini supaya dashboard dan antrean pelanggan bisa dicoba, atau kosongkan lagi.</p>
+      <div class="grup">
+        <button type="button" class="btn-kecil garis" id="isi-contoh">Isi data contoh</button>
+        <button type="button" class="btn-kecil bahaya" id="hapus-semua">Hapus semua pesanan</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

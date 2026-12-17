@@ -1,0 +1,178 @@
+/* ==========================================================
+   SpaQue - gaya dasar yang dipakai semua halaman
+   (font lokal, warna, reset, logo, tombol)
+   ========================================================== */
+
+/* ---- Font lokal (tidak perlu internet / Google Fonts) ---- */
+@font-face {
+  font-family: "Fraunces";
+  src: url("../assets/fonts/fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---- Warna & ukuran yang dipakai berulang ---- */
+:root {
+  --sage: #6b8a69;
+  --sage-dark: #5d7a5b;
+  --sage-overlay: #5d705f;
+  --panel: #f9f8f4;
+  --input: #dce2d8;
+  --muted: #666d65;
+  --ink: #323231;
+  --ink-green: #303a30;
+  --cream: #eeeee9;
+  --danger: #a84a38;
+
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+/* ---- Reset ringan ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden; /* tidak ada scroll ke samping / white space di kanan */
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--ink);
+  background: var(--panel);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Teks yang hanya dibaca screen reader */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Logo kiri atas (dipakai di semua halaman) ---- */
+.brand {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  color: #ffffff;
+}
+
+.brand img {
+  width: clamp(48px, 5vw, 73px);
+  height: auto;
+}
+
+.brand span {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(32px, 3.4vw, 48px);
+  line-height: 1;
+  margin-left: -4px;
+}
+
+/* ---- Ornamen bunga kiri bawah ---- */
+.ornamen {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 2;
+  height: auto;
+  pointer-events: none;
+}
+
+/* ---- Tombol bulat hijau (Sign in, Masuk, Daftar) ---- */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: clamp(46px, 5.2vh, 53px);
+  border: 0;
+  border-radius: 26.5px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(16px, 1.53vw, 22px);
+  color: #ffffff;
+  background-color: var(--sage);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+  background-color: var(--sage-dark);
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

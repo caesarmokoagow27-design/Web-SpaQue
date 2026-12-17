@@ -1,0 +1,116 @@
+/* ==========================================================
+   Halaman awal (index.html)
+   Layout memakai flexbox + satuan fleksibel supaya selalu
+   memenuhi layar tanpa white space.
+   ========================================================== */
+
+.halaman-awal {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--sage-overlay);
+}
+
+/* Foto latar: selalu menutupi seluruh layar */
+.halaman-awal .background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+/* Lapisan hijau transparan di atas foto */
+.halaman-awal .background-polos {
+  position: absolute;
+  inset: 0;
+  background-color: var(--sage-overlay);
+  opacity: 0.5;
+  z-index: 1;
+}
+
+.halaman-awal .ornamen {
+  width: clamp(130px, 19.9vw, 286px); /* 286px di layar 1440px */
+}
+
+/* ===== Konten tengah ===== */
+.halaman-awal .konten {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 24px;
+  width: 100%;
+  max-width: 1100px;
+}
+
+.halaman-awal .judul {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--cream);
+  font-size: clamp(36px, 4.72vw, 68px); /* 68px di layar 1440px */
+  line-height: 1.15;
+  text-shadow: -3px 6px 4px #00000080;
+  text-wrap: balance;
+}
+
+.halaman-awal .tagline {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  color: var(--cream);
+  font-size: clamp(18px, 2.22vw, 32px); /* 32px di layar 1440px */
+  line-height: 1.3;
+  text-shadow: -3px 4px 4px #00000080;
+  margin-top: clamp(8px, 1vw, 14px);
+}
+
+/* ===== Tombol ===== */
+.halaman-awal .tombol-grup {
+  display: flex;
+  justify-content: center;
+  gap: clamp(16px, 3.6vw, 52px);
+  margin-top: clamp(28px, 3.6vw, 52px);
+  width: 100%;
+}
+
+.halaman-awal .tombol-grup .btn {
+  flex: 0 1 361px;
+  width: auto;
+}
+
+.halaman-awal .tombol-create {
+  background-color: #ffffff1a;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 1px 0 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.13),
+    inset -1px 0 1px rgba(0, 0, 0, 0.11);
+}
+
+.halaman-awal .tombol-create:hover {
+  background-color: #ffffff2e;
+}
+
+/* ===== HP / layar kecil ===== */
+@media (max-width: 600px) {
+  .halaman-awal .tombol-grup {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .halaman-awal .tombol-grup .btn {
+    flex: none;
+    width: min(100%, 320px);
+  }
+}

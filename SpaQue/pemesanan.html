@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pemesanan — SpaQue</title>
+  <link rel="stylesheet" href="css/globals.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <script src="js/data.js"></script>
+  <script>
+    /* Halaman tertutup: yang belum login dialihkan ke halaman masuk */
+    var bolehLanjut = SpaQue.jaga("pelanggan");
+  </script>
+</head>
+<body class="app" data-halaman="pemesanan">
+  <header class="navbar" id="navbar"></header>
+
+  <main class="app-main">
+    <div class="kepala-halaman">
+      <h1 class="judul-halaman" id="judul-booking">Pemesanan layanan</h1>
+      <p class="sub-halaman" id="sub-booking">Pilih layanan, tanggal, lalu jam yang masih kosong.</p>
+    </div>
+
+    <div class="tata-booking">
+      <div>
+        <section class="kartu langkah-kartu" aria-labelledby="h-layanan">
+          <div class="judul"><span class="no">1</span><h2 id="h-layanan">Pilih layanan</h2></div>
+          <div class="pilih-layanan" id="pilih-layanan" role="radiogroup" aria-labelledby="h-layanan"></div>
+        </section>
+
+        <section class="kartu langkah-kartu" aria-labelledby="h-tanggal">
+          <div class="judul"><span class="no">2</span><h2 id="h-tanggal">Pilih tanggal</h2></div>
+          <div id="area-tanggal"></div>
+        </section>
+
+        <section class="kartu langkah-kartu" aria-labelledby="h-jam">
+          <div class="judul"><span class="no">3</span><h2 id="h-jam">Pilih jam mulai</h2></div>
+          <div id="area-jam"></div>
+        </section>
+      </div>
+
+      <aside>
+        <div class="kartu ringkasan" aria-labelledby="h-ringkasan">
+          <h2 id="h-ringkasan">Ringkasan pesanan</h2>
+          <span class="chip" id="chip-jenis">Pesanan daring</span>
+          <dl>
+            <dt>Layanan</dt><dd id="r-layanan">–</dd>
+            <dt>Tanggal</dt><dd id="r-tanggal">–</dd>
+            <dt>Jam</dt><dd id="r-jam">–</dd>
+            <dt>Durasi</dt><dd id="r-durasi">–</dd>
+            <dt>Estimasi tunggu</dt><dd id="r-estimasi">–</dd>
+          </dl>
+          <div class="total"><span>Total</span><strong id="r-total">–</strong></div>
+          <p class="galat sembunyi" id="galat" role="alert"></p>
+          <button type="button" class="tombol hijau lebar" id="konfirmasi">Konfirmasi pesanan</button>
+          <p class="catatan">Kode pesanan dibuat otomatis, contoh SQ-0012.</p>
+        </div>
+        <div class="tautan-lain" id="tautan-lain"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="app-footer" id="footer"></footer>
+
+  <script src="js/pemesanan.js"></script>
+</body>
+</html>

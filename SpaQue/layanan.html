@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Layanan — SpaQue</title>
+  <link rel="stylesheet" href="css/globals.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <script src="js/data.js"></script>
+  <script>
+    /* Halaman tertutup: yang belum login dialihkan ke halaman masuk */
+    var bolehLanjut = SpaQue.jaga("pelanggan");
+  </script>
+</head>
+<body class="app" data-halaman="layanan">
+  <header class="navbar" id="navbar"></header>
+
+  <main class="app-main">
+    <div class="kepala-halaman">
+      <h1 class="judul-halaman">Pilih layanan</h1>
+      <p class="sub-halaman">Durasi layanan menentukan jam yang terpakai. Pilih layanan, lalu tentukan tanggal dan jam di halaman Pemesanan.</p>
+    </div>
+    <div class="grid-layanan" id="grid-layanan"></div>
+    <section class="banner">
+      <div>
+        <h2>Sudah di lokasi dan ingin langsung dilayani?</h2>
+        <p>Minta admin mendaftarkanmu. Nomor antrean diberikan otomatis dan bisa dipantau di halaman Antrean.</p>
+      </div>
+      <a class="tombol gelap" href="antrean.html">Lihat antrean &rarr;</a>
+    </section>
+  </main>
+
+  <footer class="app-footer" id="footer"></footer>
+
+  <script src="js/layanan.js"></script>
+</body>
+</html>
