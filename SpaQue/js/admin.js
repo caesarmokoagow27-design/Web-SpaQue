@@ -14,6 +14,7 @@
   var rentang = "hari";      // hari | mendatang | semua | tanggal
   var tanggalPilih = "";     // dipakai kalau rentang = tanggal
   var filter = "semua";      // filter status
+  var grafikSudahDigulir = false;   // <-- BARIS BARU
 
   function badge(status) {
     return '<span class="badge ' + status + '">' + S.LABEL_STATUS[status] + "</span>";
@@ -72,8 +73,14 @@
       kolom += '<div class="kolom">' + (n ? '<div class="batang' + (j === jamSekarang ? " kini" : "") + '" style="height:' + (n / maks * tinggi) + 'px"><b>' + n + "</b></div>" : "") +
         '<span class="jam">' + S.dua(j) + ".00</span></div>";
     }
-    document.getElementById("grafik").innerHTML = garis + '<div class="kolom-wrap">' + kolom + "</div>";
-
+    var elGrafik = document.getElementById("grafik");
+    elGrafik.style.minWidth = (30 + Math.max(tutup - buka, 1) * 46) + "px";   // tiap jam min. 46px -> di HP grafik bisa digeser
+    elGrafik.innerHTML = garis + '<div class="kolom-wrap">' + kolom + "</div>";
+    if (!grafikSudahDigulir) {
+      grafikSudahDigulir = true;
+      var wrap = elGrafik.parentNode, kini = Math.min(Math.max(jamSekarang, buka), tutup - 1);
+      wrap.scrollLeft = Math.max(0, 30 + (kini - buka) * 46 - wrap.clientWidth / 2);
+    }
     /* Terapis: tiap terapis menampilkan siapa yang sedang dilayani */
     var dilayani = S.sedangDilayani();
     var dipakai = {};
@@ -124,9 +131,18 @@
     document.getElementById("h-tabel").textContent = JUDUL[rentang] + (rentang === "tanggal" ? S.tanggalPendek(tanggalPilih) : "");
 
     var pilihan = ["semua"].concat(S.STATUS);
-    document.getElementById("filter").innerHTML = pilihan.map(function (f) {
+    var elFilter = document.getElementById("filter");
+    var gulirLama = elFilter.scrollLeft;   // jaga posisi geser saat daftar dirender ulang
+    elFilter.classList.add("filter-gulir");
+    elFilter.innerHTML = pilihan.map(function (f) {
       return '<button type="button" class="chip-filter" data-filter="' + f + '" aria-pressed="' + (f === filter) + '">' + (f === "semua" ? "Semua status" : S.LABEL_STATUS[f]) + "</button>";
     }).join("");
+
+    elFilter.scrollLeft = gulirLama;
+    var aktifChip = elFilter.querySelector('[aria-pressed="true"]');
+    if (aktifChip && aktifChip.offsetLeft + aktifChip.offsetWidth > elFilter.scrollLeft + elFilter.clientWidth) {
+      elFilter.scrollLeft = aktifChip.offsetLeft - 16;   // chip terpilih yang tersembunyi ikut digeser ke tampilan
+    }
 
     var daftar = ambilDaftar();
     var tampil = daftar.filter(function (p) { return filter === "semua" || p.status === filter; });

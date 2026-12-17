@@ -402,7 +402,7 @@ table.tabel { width: 100%; min-width: 760px; border-collapse: collapse; font-siz
 .kartu-stat .ket { font-size: 13px; color: var(--muted); text-align: right; }
 
 .baris-admin { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr) 408px; gap: 32px; align-items: start; }
-@media (max-width: 1100px) { .baris-admin { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) { .baris-admin { grid-template-columns: minmax(0, 1fr); } }
 .judul-kartu { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
 .judul-kartu h2 { font-size: 22px; }
 .judul-kartu small { font-size: 13px; color: var(--muted); }
@@ -438,7 +438,8 @@ table.tabel { width: 100%; min-width: 760px; border-collapse: collapse; font-siz
 .alat-demo .grup { display: flex; gap: 10px; flex-wrap: wrap; }
 
 /* ===== Admin: kolom kanan, form walk-in, tab rentang ===== */
-.kolom-kanan { display: grid; gap: 32px; align-content: start; }
+.kolom-kanan { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-content: start; min-width: 0; }
+.baris-admin > *, .kolom-kanan > * { min-width: 0; }
 .label-form { display: block; margin: 12px 0 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .input-form { width: 100%; height: 44px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--border); background: #fff; font: 400 15px var(--font-sans); color: var(--ink); }
 .input-form:focus { outline: 2px solid var(--sage); outline-offset: 1px; }
@@ -484,4 +485,46 @@ table.tabel { width: 100%; min-width: 760px; border-collapse: collapse; font-siz
   .stat .nilai { grid-column: 2; grid-row: 1 / span 2; margin: 0; font-size: 20px; text-align: right; }
   .stat .ket { grid-column: 1; margin: 0; font-size: 12.5px; }
   .stat .ket:empty { display: none; }
+}
+/* ==========================================================
+   ADMIN DI HP
+   - Empat kartu ringkasan tersusun 2x2 agar muat satu layar
+   - Grafik "Antrean per jam" bisa digeser ke kanan
+   - Filter status berupa bar yang digeser ke samping
+   ========================================================== */
+.grafik-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.filter-gulir { scrollbar-width: none; }
+.filter-gulir::-webkit-scrollbar { display: none; }
+
+@media (max-width: 700px) {
+  .filter-gulir {
+    flex: 1 0 100%; flex-wrap: nowrap; overflow-x: auto; margin-left: 0;
+    padding: 2px 18px 4px; margin-inline: -18px; width: calc(100% + 36px);
+    scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+  }
+  .filter-gulir .chip-filter { flex: none; scroll-snap-align: start; white-space: nowrap; }
+  .bar-filter { gap: 12px; }
+  .filter-tanggal { flex: 1 0 100%; }
+  .filter-tanggal .input-form { flex: 1; min-width: 0; }
+  .tab.tab-kecil { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .tab-kecil button { padding: 0 14px; white-space: nowrap; }
+}
+
+@media (max-width: 520px) {
+  body[data-halaman="admin"] .app-main { padding-top: 16px; }
+  .kepala-admin { margin-bottom: 14px; gap: 8px; }
+  h1.judul-halaman { font-size: 28px; }
+  .kepala-admin .sub-halaman { margin-top: 4px; font-size: 13.5px; line-height: 1.4; }
+  #info-kapasitas { gap: 6px !important; }
+  #info-kapasitas .chip { height: 24px; padding: 0 10px; font-size: 12px; }
+
+  .stat-admin { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kartu-stat { padding: 12px 14px; border-radius: 18px; }
+  .kartu-stat .label { gap: 7px; font-size: 12.5px; line-height: 1.25; min-height: 32px; align-items: flex-start; }
+  .kartu-stat .label i { width: 9px; height: 9px; margin-top: 4px; }
+  .kartu-stat .isi { margin-top: 4px; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .kartu-stat .angka { font-size: 32px; }
+  .kartu-stat .ket { font-size: 11.5px; text-align: left; }
+
+  .baris-admin { margin-top: 16px; gap: 20px; }
 }
